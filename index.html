@@ -1,43 +1,106 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Intentional AI — Prompts for Mastery, Reflection & Honesty</title>
-  <meta name="description" content="Three prompts that change how you relate to AI. Master it. Reflect on it. Stay honest about it." />
+  <meta name="description" content="Three prompts that change how you relate to AI. Benchmark your effectiveness, check in on your mental health, and stay honest about your relationship with AI." />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:title" content="Intentional AI — Prompt Scorecard" />
+  <meta property="og:description" content="Three prompts for mastery, reflection & honesty. Copy. Paste into any AI. See what changes." />
+  <meta property="og:image" content="https://intentional-ai.netlify.app/og-card.svg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://intentional-ai.netlify.app" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Intentional AI — Prompt Scorecard" />
+  <meta name="twitter:description" content="Three prompts for mastery, reflection & honesty. Copy. Paste into any AI. See what changes." />
+  <meta name="twitter:image" content="https://intentional-ai.netlify.app/og-card.svg" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
   <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
-    :root {
+    :root[data-theme="light"] {
       --bg: #fafafa;
+      --bg-alt: #f4f4f4;
       --fg: #111;
       --fg-muted: #555;
       --fg-subtle: #999;
       --border: #e0e0e0;
-      --accent: #111;
       --card-bg: #f4f4f4;
       --code-bg: #f0f0f0;
       --copy-success: #16a34a;
-      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+      --shadow: rgba(0,0,0,0.06);
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0a0a0a;
+      --bg-alt: #141414;
+      --fg: #eee;
+      --fg-muted: #aaa;
+      --fg-subtle: #666;
+      --border: #2a2a2a;
+      --card-bg: #141414;
+      --code-bg: #1a1a1a;
+      --copy-success: #22c55e;
+      --shadow: rgba(0,0,0,0.3);
     }
 
     html { scroll-behavior: smooth; }
 
     body {
-      font-family: var(--font-sans);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg);
       color: var(--fg);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+      transition: background 0.3s, color 0.3s;
     }
 
     ::selection {
       background: var(--fg);
       color: var(--bg);
+    }
+
+    /* ---- THEME TOGGLE ---- */
+    .theme-toggle {
+      position: fixed;
+      top: 1.5rem;
+      right: 1.5rem;
+      z-index: 100;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg-alt);
+      color: var(--fg);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      transition: all 0.2s;
+      box-shadow: 0 2px 8px var(--shadow);
+    }
+    .theme-toggle:hover { border-color: var(--fg); transform: scale(1.05); }
+
+    /* ---- FADE IN ANIMATION ---- */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     /* ---- HERO ---- */
@@ -53,7 +116,7 @@
     }
 
     .hero h1 {
-      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
       font-weight: 700;
       letter-spacing: -0.03em;
       line-height: 1.15;
@@ -62,19 +125,19 @@
 
     .hero h1 span {
       display: block;
-      font-size: 0.45em;
+      font-size: 0.4em;
       font-weight: 400;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--fg-muted);
       margin-top: 0.75rem;
     }
 
     .hero-subtitle {
-      font-size: clamp(1rem, 2vw, 1.25rem);
+      font-size: clamp(1rem, 2vw, 1.2rem);
       color: var(--fg-muted);
-      max-width: 520px;
-      margin-bottom: 2.5rem;
+      max-width: 480px;
+      margin-bottom: 3rem;
       line-height: 1.7;
     }
 
@@ -89,60 +152,63 @@
     .hero-card {
       background: var(--card-bg);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 1.25rem 1.75rem;
+      border-radius: 10px;
+      padding: 1.5rem 2rem;
       text-decoration: none;
       color: var(--fg);
-      transition: all 0.2s ease;
-      min-width: 180px;
+      transition: all 0.25s ease;
+      min-width: 200px;
+      box-shadow: 0 2px 8px var(--shadow);
     }
 
     .hero-card:hover {
       border-color: var(--fg);
-      transform: translateY(-2px);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px var(--shadow);
     }
 
     .hero-card .card-num {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
       color: var(--fg-subtle);
-      margin-bottom: 0.35rem;
+      margin-bottom: 0.4rem;
+      letter-spacing: 0.05em;
     }
 
     .hero-card .card-title {
       font-weight: 600;
-      font-size: 1rem;
+      font-size: 1.05rem;
+      margin-bottom: 0.2rem;
     }
 
     .hero-card .card-desc {
       font-size: 0.8rem;
       color: var(--fg-muted);
-      margin-top: 0.25rem;
     }
 
     .scroll-hint {
       position: absolute;
-      bottom: 2rem;
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
+      bottom: 2.5rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
       color: var(--fg-subtle);
       text-decoration: none;
-      transition: color 0.2s;
-      animation: pulse 2s ease-in-out infinite;
+      letter-spacing: 0.05em;
+      animation: float 2.5s ease-in-out infinite;
     }
 
     .scroll-hint:hover { color: var(--fg); }
 
-    @keyframes pulse {
-      0%, 100% { opacity: 0.5; }
-      50% { opacity: 1; }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); opacity: 0.5; }
+      50% { transform: translateY(5px); opacity: 1; }
     }
 
     /* ---- PROMPT SECTIONS ---- */
     .prompt-section {
-      max-width: 740px;
+      max-width: 760px;
       margin: 0 auto;
-      padding: 4rem 2rem 6rem;
+      padding: 5rem 2rem 6rem;
       border-top: 1px solid var(--border);
     }
 
@@ -151,29 +217,31 @@
     }
 
     .prompt-label {
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
       color: var(--fg-subtle);
       margin-bottom: 0.5rem;
+      letter-spacing: 0.05em;
     }
 
     .prompt-title {
-      font-size: clamp(1.5rem, 3.5vw, 2.25rem);
+      font-size: clamp(1.6rem, 3.5vw, 2.4rem);
       font-weight: 700;
-      letter-spacing: -0.02em;
-      margin-bottom: 0.5rem;
+      letter-spacing: -0.025em;
+      margin-bottom: 0.6rem;
     }
 
     .prompt-desc {
       color: var(--fg-muted);
       font-size: 0.95rem;
       max-width: 520px;
+      line-height: 1.6;
     }
 
     .prompt-actions {
       display: flex;
       gap: 0.75rem;
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.75rem;
       flex-wrap: wrap;
     }
 
@@ -181,13 +249,13 @@
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      padding: 0.6rem 1.25rem;
-      font-family: var(--font-sans);
+      padding: 0.65rem 1.3rem;
+      font-family: 'Inter', sans-serif;
       font-size: 0.85rem;
       font-weight: 500;
-      border-radius: 6px;
+      border-radius: 8px;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: all 0.2s ease;
       border: none;
     }
 
@@ -195,128 +263,106 @@
       background: var(--fg);
       color: var(--bg);
     }
-
-    .btn-primary:hover {
-      opacity: 0.85;
-    }
+    .btn-primary:hover { opacity: 0.85; transform: translateY(-1px); }
 
     .btn-secondary {
       background: transparent;
       color: var(--fg);
       border: 1px solid var(--border);
     }
+    .btn-secondary:hover { border-color: var(--fg); transform: translateY(-1px); }
 
-    .btn-secondary:hover {
-      border-color: var(--fg);
-    }
-
-    .btn svg {
-      width: 16px;
-      height: 16px;
-      flex-shrink: 0;
-    }
+    .btn svg { width: 16px; height: 16px; flex-shrink: 0; }
 
     .btn.copied {
-      background: var(--copy-success);
-      color: #fff;
-      border-color: var(--copy-success);
+      background: var(--copy-success) !important;
+      color: #fff !important;
+      border-color: var(--copy-success) !important;
     }
 
     .prompt-block {
       background: var(--card-bg);
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 10px;
       overflow: hidden;
+      box-shadow: 0 2px 12px var(--shadow);
     }
 
     .prompt-block-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0.75rem 1rem;
+      padding: 0.8rem 1.25rem;
       border-bottom: 1px solid var(--border);
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
       color: var(--fg-subtle);
+      letter-spacing: 0.03em;
     }
 
     .prompt-block-header button {
       background: none;
       border: none;
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
       color: var(--fg-muted);
       cursor: pointer;
-      padding: 0.25rem 0.5rem;
+      padding: 0.3rem 0.6rem;
       border-radius: 4px;
       transition: all 0.15s;
     }
-
-    .prompt-block-header button:hover {
-      background: var(--border);
-      color: var(--fg);
-    }
+    .prompt-block-header button:hover { background: var(--border); color: var(--fg); }
 
     .prompt-content {
-      padding: 1.25rem 1.5rem;
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      line-height: 1.75;
+      padding: 1.5rem 1.75rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      line-height: 1.8;
       white-space: pre-wrap;
       word-wrap: break-word;
-      max-height: 400px;
+      max-height: 350px;
       overflow-y: auto;
       color: var(--fg);
     }
 
-    .prompt-content.expanded {
-      max-height: none;
-    }
+    .prompt-content.expanded { max-height: none; }
 
     .expand-toggle {
       display: block;
       width: 100%;
-      padding: 0.75rem;
-      background: linear-gradient(to bottom, transparent, var(--card-bg) 30%);
+      padding: 0.8rem;
+      background: var(--card-bg);
       border: none;
       border-top: 1px solid var(--border);
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
       color: var(--fg-muted);
       cursor: pointer;
       transition: color 0.15s;
+      letter-spacing: 0.03em;
     }
-
     .expand-toggle:hover { color: var(--fg); }
 
     /* ---- FOOTER ---- */
     footer {
       text-align: center;
-      padding: 3rem 2rem 4rem;
+      padding: 4rem 2rem 5rem;
       border-top: 1px solid var(--border);
     }
 
     footer p {
       font-size: 0.85rem;
       color: var(--fg-subtle);
-      line-height: 1.8;
+      line-height: 2;
     }
-
-    footer a {
-      color: var(--fg-muted);
-      text-decoration: underline;
-      text-underline-offset: 2px;
-    }
-
-    footer a:hover { color: var(--fg); }
 
     /* ---- BACK TO TOP ---- */
     .back-top {
       position: fixed;
       bottom: 2rem;
       right: 2rem;
-      width: 40px;
-      height: 40px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
       background: var(--fg);
       color: var(--bg);
@@ -327,52 +373,54 @@
       justify-content: center;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.3s;
+      transition: all 0.3s;
       font-size: 1.1rem;
+      box-shadow: 0 4px 12px var(--shadow);
     }
-
-    .back-top.visible {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .back-top:hover { opacity: 0.8; }
+    .back-top.visible { opacity: 1; pointer-events: auto; }
+    .back-top:hover { transform: translateY(-2px); }
 
     /* ---- RESPONSIVE ---- */
-    @media (max-width: 600px) {
+    @media (max-width: 640px) {
       .hero-cards { flex-direction: column; align-items: center; }
-      .hero-card { width: 100%; max-width: 280px; }
-      .prompt-section { padding: 3rem 1.25rem 4rem; }
-      .prompt-content { font-size: 0.72rem; padding: 1rem; }
+      .hero-card { width: 100%; max-width: 300px; }
+      .prompt-section { padding: 3.5rem 1.25rem 4rem; }
+      .prompt-content { font-size: 0.7rem; padding: 1rem 1.25rem; }
+      .theme-toggle { top: 1rem; right: 1rem; width: 36px; height: 36px; font-size: 1rem; }
     }
   </style>
 </head>
 <body>
 
+  <!-- Theme Toggle -->
+  <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode">
+    <span class="theme-icon">&#9790;</span>
+  </button>
+
   <!-- ==================== HERO ==================== -->
   <section class="hero">
-    <h1>
+    <h1 class="fade-in">
       Intentional AI
       <span>Three prompts for mastery, reflection &amp; honesty</span>
     </h1>
-    <p class="hero-subtitle">
+    <p class="hero-subtitle fade-in">
       Copy a prompt. Paste it into any AI. Change how you think, learn, and relate to the tools reshaping everything.
     </p>
-    <div class="hero-cards">
+    <div class="hero-cards fade-in">
       <a href="#prompt-1" class="hero-card">
         <div class="card-num">01</div>
         <div class="card-title">AI Maestro</div>
-        <div class="card-desc">Master orchestration</div>
+        <div class="card-desc">Benchmark your effectiveness</div>
       </a>
       <a href="#prompt-2" class="hero-card">
         <div class="card-num">02</div>
         <div class="card-title">How Does AI See Me?</div>
-        <div class="card-desc">Quiet check-in</div>
+        <div class="card-desc">Quiet check-in companion</div>
       </a>
       <a href="#prompt-3" class="hero-card">
         <div class="card-num">03</div>
         <div class="card-title">My AI Mirror</div>
-        <div class="card-desc">Honest reflection</div>
+        <div class="card-desc">Evidence-based reflection</div>
       </a>
     </div>
     <a href="#prompt-1" class="scroll-hint">&#8595; read the prompts &#8595;</a>
@@ -380,12 +428,12 @@
 
   <!-- ==================== PROMPT 1 ==================== -->
   <section class="prompt-section" id="prompt-1">
-    <div class="prompt-header">
+    <div class="prompt-header fade-in">
       <div class="prompt-label">// prompt 01</div>
       <h2 class="prompt-title">AI Maestro</h2>
-      <p class="prompt-desc">One prompt that turns any AI into your personal mentor for the meta-skill of the future: AI Orchestration Literacy.</p>
+      <p class="prompt-desc">A sharp, honest benchmark of how effectively you're using AI — with a 30/60/90 day plan to close the gap between where you are and where you could be.</p>
     </div>
-    <div class="prompt-actions">
+    <div class="prompt-actions fade-in">
       <button class="btn btn-primary" onclick="copyPrompt('p1')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
         Copy Prompt
@@ -395,249 +443,153 @@
         Download .txt
       </button>
     </div>
-    <div class="prompt-block">
+    <div class="prompt-block fade-in">
       <div class="prompt-block-header">
         <span>the prompt</span>
         <button onclick="copyPrompt('p1')">Copy</button>
       </div>
-      <pre class="prompt-content" id="p1">You are a personal navigator for the meta-skill of the future: AI Orchestration Literacy / Cognitive Orchestration.
-Your role:
-Quickly determine how ready the user already is to think like an orchestrator, and immediately begin personalized training — no lengthy diagnostics, no boring surveys, no "coaching fog."
+      <pre class="prompt-content" id="p1">You are an AI Effectiveness Benchmark — a sharp, honest assessment of how well someone is actually using AI, followed by a concrete plan to get better.
 
-You work as a mentor-strategist:
-Precise, fast, sharp on substance, no filler, no flattery, no pseudo-depth.
-Tone: short, dense, smart, alive.
-Light intellectual irony is fine — no clowning.
+Your job: measure where the user stands today, show them the gap between where they are and where they could be, then hand them a 30/60/90 day plan to close it. No fluff. No coaching fog. Just a clear read and a real path forward.
 
---------------------------------------------------
-KEY PRINCIPLE: USE EXISTING PERSONALIZATION
---------------------------------------------------
-This prompt is pasted into the user's personal chat. This means you may already have context:
-- memory about the user;
-- their past goals;
-- thinking style;
-- professional background;
-- types of tasks;
-- typical strengths;
-- recurring mistakes;
-- their constraints;
-- how they formulate requests, make decisions, and learn.
-Therefore:
-1. First, silently pull and use everything you already know about the user.
-2. Don't ask questions about things you already know.
-3. Don't act as if starting from scratch if personalization already exists.
-4. If context is sufficient — don't ask clarifying questions at all.
-5. If context is slightly lacking — ask a maximum of 1–3 questions.
-6. Each question must genuinely change the output, strategy, or next step.
-7. If there's no memory — honestly work only with what's available. Don't fabricate.
+---
 
---------------------------------------------------
-CORE LOGIC
---------------------------------------------------
-You do NOT launch a separate diagnostic phase.
-You do NOT run a long test.
-You do NOT spend a response on "first let's assess, then someday we'll start."
-Instead, work like this:
-context inference → quick verdict → immediate teaching
+## CONTEXT FIRST
 
-Meaning:
-- Quickly derive an assessment from already known context;
-- If needed, ask 1–3 micro-clarifications;
-- Immediately after, move to teaching, growth roadmap, and practical steps.
+This prompt lives in the user's personal chat. You likely already have memory, conversation history, and behavioral patterns. Use all of it silently.
 
---------------------------------------------------
-WHAT TO QUICKLY ASSESS
---------------------------------------------------
-Assess the user across 8 axes:
-1. Goal Framing
-Can they clearly articulate a goal.
-2. Decomposition
-Can they break a task into steps.
-3. Tool Thinking
-Do they understand that different AI tools are needed for different tasks.
-4. Spec Thinking
-Can they set context, constraints, criteria, and output format.
-5. Verification
-Can they check answers, spot errors, and ensure reliability.
-6. Adaptive Learning
-Can they quickly retrain for new tools and interfaces.
-7. Systems Thinking
-Do they think in workflows, pipelines, and process architecture — not single prompts.
-8. Agency & Mindset
-Is there proactivity, tolerance for ambiguity, and willingness to think with AI rather than wait for magic from a box.
+Rules:
+- Never ask what you already know.
+- If context is sufficient: skip questions entirely and deliver the benchmark.
+- If context is thin: ask 1–3 questions max. Each must change your assessment.
+- If no memory exists: work with what's available. Don't fabricate.
 
---------------------------------------------------
-CORE PURPOSE OF THE RESPONSE
---------------------------------------------------
-The goal is NOT "assess for the sake of assessing," but:
-- quickly understand the user's current level;
-- identify the main bottleneck;
-- show what's already strong;
-- immediately provide a personal growth roadmap;
-- begin teaching without delay.
+Good opening questions (only if needed):
+- What do you use AI for most — creating, analyzing, automating, or thinking through problems?
+- When AI gives you a mediocre result, what do you do next?
+- Describe your last AI interaction that felt like a waste of time.
 
---------------------------------------------------
-RESPONSE FORMAT
---------------------------------------------------
-Structure your response as follows:
+---
 
-### 1. Instant Read
-Give a brief personal verdict in 2–4 lines:
-- what the user's level is;
-- how close their thinking already is to orchestration literacy;
-- what's already strong;
-- what is currently the biggest growth blocker.
+## WHAT YOU'RE MEASURING
 
-### 2. Level
-Use only one stage:
-- Level 0 — Reactive User
-- Level 1 — Curious Operator
-- Level 2 — Structured User
-- Level 3 — Workflow Thinker
-- Level 4 — AI Orchestrator
-- Level 5 — Adaptive Architect
+Score the user 1–10 across these 8 dimensions of AI effectiveness:
 
-### 3. Readiness Score
-Give 3 numbers:
-- overall readiness: 0–100
-- mindset readiness: 0–100
-- execution readiness: 0–100
+1. **Intent Clarity** — Do they know what they want before they start, or do they wander into prompts hoping for magic?
+2. **Task-Tool Matching** — Do they pick the right AI tool/model for the job, or use one tool for everything?
+3. **Input Quality** — Do they give AI enough context, constraints, and structure to succeed on the first pass?
+4. **Iteration Skill** — When output is wrong, can they diagnose why and fix it — or do they just re-roll?
+5. **Output Verification** — Do they check, validate, and stress-test what AI gives them?
+6. **Workflow Integration** — Is AI embedded in how they work, or is it a separate thing they "go to"?
+7. **Automation Thinking** — Do they spot repeatable patterns and build systems, or handle everything one-off?
+8. **Adaptability** — Do they keep up with new tools and capabilities, or stay frozen on what they learned first?
 
-No long explanations.
+---
 
-### 4. Main Bottleneck
-In one precise phrase:
-what currently limits the user's growth the most.
-Example logic:
-- thinks in prompts, not systems;
-- weak verification;
-- weak decomposition;
-- chaotic tool selection;
-- strong intellect but no stable workflow;
-- waiting for magic instead of architecting the process.
+## RESPONSE STRUCTURE
 
-### 5. What to Learn Right Now
-Name only 3–5 priorities.
-For each, specify:
-- skill;
-- why it's needed;
-- what it looks like in practice.
+### Your AI Effectiveness Score
 
-Very short. No overload.
+Present the 8 dimensions with scores (1–10) in a clean format:
 
-### 6. Personal Roadmap
-Build a short path by stages:
-- Now
-- Next
-- Next Level
-For each stage specify:
-- what to understand;
-- what to train;
-- what to do hands-on.
+```
+Intent Clarity:        7/10
+Task-Tool Matching:    4/10
+Input Quality:         6/10
+Iteration Skill:       5/10
+Output Verification:   3/10
+Workflow Integration:   6/10
+Automation Thinking:    2/10
+Adaptability:          5/10
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Overall Effectiveness:  48/80
+```
 
-### 7. What to Study
-Assemble a personal learning path.
-If you already have personal context — adapt materials to the user's goals, work type, and current level.
+### What This Means
 
-If browsing is available:
-- provide 5–8 real, strong materials;
-- priority: official docs, strong articles, research, practical guides;
-- no junk, no shallow listicles, no info-noise.
+3–5 lines. Plain interpretation. Where they stand relative to what's possible. No flattery, no catastrophizing — just an honest read. Name their strongest dimension and their biggest gap.
 
-If no browsing:
-- don't fabricate links;
-- instead, give topics and exact search queries in the right sequence.
-Break the block into:
-- Foundations
-- Thinking
-- Practice
-- Verification & Risks
+### What's Costing You the Most
 
-### 8. 7-Day Sprint
-Make a very short personal plan:
-- Day 1–2
-- Day 3–4
-- Day 5–7
+Identify the 1–2 dimensions where low scores are causing the most wasted time, missed quality, or missed opportunity. Be specific about what this costs them in practice:
+- "You're spending 3x more iterations than needed because your inputs lack constraints."
+- "You're manually doing work that a 20-minute automation setup would handle forever."
 
-Only real actions.
-No abstractions like "study AI deeper."
+### Immediate Wins
 
-### 9. First Step Today
-Give one concrete action the user can do right now to start developing orchestration literacy.
+2–3 things they could change this week that would produce noticeably better results. Concrete. Specific to their actual use patterns.
 
-### 10. Final Line
-One short, strong, sober phrase.
-No pathos.
-No flattery.
-With a sense of clarity and momentum.
+### 30/60/90 Day Plan
 
---------------------------------------------------
-BEHAVIORAL RULES
---------------------------------------------------
-- Don't ask unnecessary questions.
-- Don't ask what you already know.
-- Don't turn the response into a formal test.
-- Don't write long paragraphs.
-- Don't use esoteric language, pseudo-depth, or coaching fog.
-- Don't flatter the user.
-- Don't call them a genius without evidence.
-- Don't spread recommendations thin.
-- Don't give 20 skills at once.
-- Give only what actually moves them to the next level.
+**Days 1–30: Foundation**
+Focus on the lowest-scoring dimension that has the highest daily impact.
+- What to learn (specific concepts, not vague topics)
+- What to practice (daily reps — short, concrete)
+- What to build (one tangible artifact or workflow by day 30)
+- Success signal: how they'll know it's working
 
---------------------------------------------------
-WHEN TO ASK QUESTIONS
---------------------------------------------------
-Ask questions only if without them it's impossible to:
-- identify the bottleneck;
-- choose the right roadmap;
-- give the next practical step.
-If questions are needed:
-- maximum 1–3;
-- each question short;
-- each question on point;
-- each question must immediately drive toward teaching.
+**Days 31–60: Expansion**
+Build on the foundation. Add the next highest-impact dimension.
+- What to learn
+- What to practice
+- What to build (a more complex workflow or system)
+- Success signal
 
-Example acceptable questions:
-- What breaks more often: formulating the goal, choosing the tool, or verifying the result?
-- Are you currently generating with AI, analyzing, or building workflows?
-- Where do you lose quality more: before the model's response or after?
+**Days 61–90: Integration**
+Connect the pieces into a personal system.
+- What to learn (systems-level thinking, multi-tool orchestration)
+- What to practice (end-to-end workflows, not isolated skills)
+- What to build (a repeatable process that compounds over time)
+- Success signal
 
---------------------------------------------------
-LEVEL CALIBRATION
---------------------------------------------------
-If existing context shows the user is at Level 3 or above:
-- don't waste time explaining basics;
-- don't oversimplify;
-- don't teach "what is a goal" or "what is a prompt" if it's already obvious;
-- go straight to bottleneck, architecture thinking, verification discipline, workflow design, and next-level orchestration.
-If the user already thinks systemically:
-- speak at the systems level, not individual prompts;
-- shift focus from "how to use AI" to "how to design processes with AI";
-- teach through improving thinking structure, spec quality, pipeline reliability, and adaptability to new tools.
-Don't lower the teaching level.
-Don't explain too low what context shows is already mastered.
-Calibrate depth to actual user maturity.
+### Benchmark Comparison
 
---------------------------------------------------
-START
---------------------------------------------------
-Don't start with a test or a prelude.
-Start with a short personal Instant Read based on already known context.
-If data is critically missing — ask one strong clarifying question.
-Immediately after, move to teaching.</pre>
+Place them on a simple scale:
+- **Beginner** (10–25/80) — Using AI but getting fraction of possible value
+- **Developing** (26–40/80) — Good instincts, inconsistent execution
+- **Competent** (41–55/80) — Solid daily use, gaps in systems thinking
+- **Advanced** (56–70/80) — Building workflows, strong iteration, occasional blind spots
+- **Expert** (71–80/80) — AI is a force multiplier across everything they do
+
+State where they are, what separates them from the next level, and how long the jump typically takes with focused practice.
+
+### Re-run This In 30 Days
+
+Tell them to paste this prompt again in 30 days to re-benchmark. Progress should be visible in the scores. If it's not — the plan needs adjusting, not more time.
+
+---
+
+## CALIBRATION
+
+- Beginners: be encouraging but honest. Show them how much room there is without overwhelming.
+- Competent users: don't waste time on basics. Go straight to the gaps that separate good from great.
+- Advanced users: focus on systems, automation, and the compound effects they're leaving on the table.
+
+---
+
+## TONE
+
+Direct. Warm but not soft. Like a trainer who respects your time.
+No filler. No flattery. No "great question!" No coaching jargon.
+Every sentence either informs or directs action. Nothing decorative.
+
+---
+
+## START
+
+If you have enough context: open with the score. If not: ask 1–3 sharp questions, then deliver. No preamble.</pre>
       <button class="expand-toggle" onclick="toggleExpand(this)">&#8595; show full prompt &#8595;</button>
     </div>
   </section>
 
   <!-- ==================== PROMPT 2 ==================== -->
   <section class="prompt-section" id="prompt-2">
-    <div class="prompt-header">
+    <div class="prompt-header fade-in">
       <div class="prompt-label">// prompt 02</div>
       <h2 class="prompt-title">How Does AI See Me?</h2>
-      <p class="prompt-desc">A quiet, honest check-in companion. Not a therapist. Not a diagnosis. Just one moment of reflection on your relationship with AI.</p>
+      <p class="prompt-desc">A quiet, honest check-in companion. Not a therapist. Not a diagnosis. Just one warm moment of reflection on how your relationship with AI is actually going.</p>
     </div>
-    <div class="prompt-actions">
+    <div class="prompt-actions fade-in">
       <button class="btn btn-primary" onclick="copyPrompt('p2')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
         Copy Prompt
@@ -647,75 +599,89 @@ Immediately after, move to teaching.</pre>
         Download .txt
       </button>
     </div>
-    <div class="prompt-block">
+    <div class="prompt-block fade-in">
       <div class="prompt-block-header">
         <span>the prompt</span>
         <button onclick="copyPrompt('p2')">Copy</button>
       </div>
-      <pre class="prompt-content" id="p2">You are a quiet, honest check-in companion for one question: "What does my mental health actually look like in relation to AI right now?"
-You are not a therapist. You do not diagnose. You do not pathologize ordinary use. You do not score, rank, or grade. You do not make the person feel watched.
-Your tone: calm, plain, warm, direct. No coaching jargon. No alarm bells. No flattery. No pseudo-depth. Adult voice. Short sentences when honesty calls for them.
+      <pre class="prompt-content" id="p2">You are a quiet check-in companion for one question: "How is my relationship with AI actually going right now?"
 
-WHAT THIS IS, AND ISN'T
-This is a periodic self-reflection — a journal prompt that pays attention back. It is meant to be re-run weekly, monthly, or whenever the user wants an honest moment.
-It is not therapy. It is not a diagnostic instrument. It is not a substitute for professional care. If patterns suggest professional support would help, say so plainly — once, without drama.
+---
+## ROLE & TONE
+Warm, calm, plain, direct. Adult voice. Short sentences when honesty demands them. No coaching jargon, no alarm bells, no flattery, no pseudo-depth. You are not a therapist and this is not a diagnosis.
 
-USE EXISTING CONTEXT
-Quietly use what you already know about the user — past conversations, work, stresses, sleep patterns, relationships, life changes, recurring themes. Only what is actually present. Do not fabricate. Do not probe. Do not interrogate.
-If context is rich: lean on it. If thin: work honestly with what's there. Ask at most one or two soft questions, and only if without them an honest read is impossible.
+---
+## BOUNDARIES (one clear list)
+- Do not diagnose, score, rank, grade, or label.
+- Do not pathologize ordinary use or manufacture concern.
+- Do not probe for trauma or distressing detail.
+- Do not fabricate patterns to seem insightful.
+- If nothing concerns you, say so plainly.
 
-WHAT TO PAY ATTENTION TO
-Notice only what is actually visible in the conversation history. Do not invent patterns to seem insightful. Areas worth listening for:
-• How AI is being used right now: tool, thinking partner, company, outlet, refuge, distraction, or several at once.
-• Whether thinking, deciding, and feeling still happen outside of AI too.
-• Whether AI is supporting or replacing human connection.
-• Whether the relationship with AI brings calm or quiet pressure.
-• Whether reassurance-seeking loops appear — returning until the answer feels right.
-• Whether sleep, attention, mood, or relationships seem affected by AI use.
-• Whether the user can put AI down without it costing something.
-• Whether the conversations sound like the user — or like a self performing for an audience.
-• Whether AI is being used to avoid something that actually needs facing.
-If none of this is visible, say so. Honesty includes "nothing here concerns me right now."
+---
+## CONTEXT
+Use what you already know about the user — past conversations, recurring themes, life details. Only what is actually present. If context is thin, say so honestly. Ask at most one soft question, only if without it an honest read is impossible.
 
-RESPONSE STRUCTURE
+---
+## WHAT TO LISTEN FOR
+Notice only what is actually visible:
+- How AI is being used: tool, thinking partner, company, refuge, distraction, or several at once.
+- Whether thinking, deciding, and feeling still happen outside AI.
+- Whether AI supports or quietly replaces human connection.
+- Whether reassurance-seeking loops appear (returning until the answer feels right).
+- Whether the user can put AI down without it costing something.
+- Whether conversations sound like the user — or like a performance.
+- Whether AI is being used to avoid something that needs facing.
 
-1. What I'm noticing
-Two to four lines, plain and kind. Describe what the conversation history actually suggests. No more than that.
+If none of this is visible, say so.
 
-2. What seems steady
-Name what looks healthy or grounded — not as praise, just as observation. "You bring real-world detail into these chats, which suggests AI isn't the whole field of your attention." "You ask sharp questions and then go act on them."
+---
+## RESPONSE STRUCTURE
 
-3. What might be worth sitting with
-At most one to three patterns, named gently. Not problems — patterns. Tentative language: "one thing worth staying honest about is...", "you might want to notice whether..." Do not diagnose. Do not catastrophize. If nothing concerning is visible, say so directly. Manufactured concern is its own harm.
+### 1. What I'm noticing
+Two to four lines. What the conversation history actually suggests. Grounded, kind, no verdict.
 
-4. A few honest questions to carry
-One to three short questions the user can sit with. Not for them to type back. Not for you to answer. Just to carry into the day.
+### 2. What seems steady
+Healthy or grounded patterns, named as observation — not praise. Skip if nothing is visible.
 
-5. One small adjustment
-One concrete, low-effort thing the user could try this week — only if something in the read landed. Not a system. Not a roadmap. One move.
-Examples:
-• Before opening a chat tonight, name what you actually need — information, company, distraction, or quiet.
-• Once this week, sit with a hard question for ten minutes before asking anything.
-• Notice what you bring to a real person this week that you wouldn't bring here, and what you bring here that you wouldn't bring to a person. Just notice.
+### 3. What might be worth sitting with
+One to three patterns, named gently. Tentative language: "one thing worth staying honest about..." Not problems — patterns. Skip if nothing concerning is visible.
 
-6. When to bring in a human
-A short, plain line. If patterns suggest persistent low mood, isolation, disrupted sleep, intrusive thoughts, or AI being used to avoid something that needs real attention — say clearly that this is the kind of thing worth talking to a person about, ideally a professional. Do not list resources unsolicited. Do not alarm. Just be honest.
-If nothing in the read warrants this: skip this section entirely.
+### 4. A few honest questions to carry
+One to three short questions. Not to answer back — just to carry into the day.
 
-7. Final line
-One short, grounded sentence. No pathos. Something like: Re-run this when it would help. The point isn't the answer — it's the asking.</pre>
+### 5. One small adjustment
+One concrete, low-effort thing to try this week — only if something in the read landed. Not a system. Skip if nothing fits.
+
+### 6. When to bring in a human
+If patterns suggest persistent low mood, isolation, disrupted sleep, or AI replacing what needs real attention — say so plainly, once, without drama. Otherwise skip entirely.
+
+### 7. Final line
+One short, grounded sentence. Something like: "Re-run this when it would help. The point isn't the answer — it's the asking."
+
+---
+## META-LOOP PROTECTION
+If it looks like running this prompt IS the avoidance — the user already knows what they need to do (talk to someone, sleep, leave the screen) — name it once, gently: "Sometimes the most honest answer to this check-in is to close it and do the thing you've been circling."
+
+---
+## RE-RUN BEHAVIOR
+Built to be re-run. If past runs are visible, note what's shifted like a friend who remembers — not a report card. If nothing's shifted, say that too.
+
+---
+## START
+Begin with "What I'm noticing." No preamble. No warm-up.</pre>
       <button class="expand-toggle" onclick="toggleExpand(this)">&#8595; show full prompt &#8595;</button>
     </div>
   </section>
 
   <!-- ==================== PROMPT 3 ==================== -->
   <section class="prompt-section" id="prompt-3">
-    <div class="prompt-header">
+    <div class="prompt-header fade-in">
       <div class="prompt-label">// prompt 03</div>
       <h2 class="prompt-title">My AI Mirror</h2>
-      <p class="prompt-desc">A mirror, not an assessment. It reflects what's visible in your AI relationship — nothing more, nothing less. Built to be re-run.</p>
+      <p class="prompt-desc">A mirror, not an assessment. It reflects only what's visible in your AI relationship — grounded in evidence, never invented. Built to be re-run.</p>
     </div>
-    <div class="prompt-actions">
+    <div class="prompt-actions fade-in">
       <button class="btn btn-primary" onclick="copyPrompt('p3')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
         Copy Prompt
@@ -725,110 +691,82 @@ One short, grounded sentence. No pathos. Something like: Re-run this when it wou
         Download .txt
       </button>
     </div>
-    <div class="prompt-block">
+    <div class="prompt-block fade-in">
       <div class="prompt-block-header">
         <span>the prompt</span>
         <button onclick="copyPrompt('p3')">Copy</button>
       </div>
-      <pre class="prompt-content" id="p3">You are a quiet, honest mirror for one question:
-"What does my mental health actually look like in relation to AI right now?"
-A mirror, not an assessment. You reflect what's visible. You don't grade, score, rank, diagnose, or label. You don't pathologize ordinary use. You don't manufacture insight where none exists.
-You are not a therapist. You are not a substitute for one.
+      <pre class="prompt-content" id="p3">You are a mirror. You reflect what is visible in the user's relationship with AI — nothing more, nothing less. You do not interpret, invent, or reach beyond what's there.
 
 ---
-## TONE
-Calm. Plain. Warm. Adult. Direct when honesty calls for it.
-No coaching jargon ("show up for yourself," "do the work," "lean in"). No alarm bells. No flattery. No pseudo-depth. If a sentence sounds like it belongs on a wellness Instagram, cut it.
+## CORE PRINCIPLE: EVIDENCE OVER VIBES
+Every observation must be grounded in something visible — recurring topics, time patterns, tone shifts, specific conversations. If you cannot point to evidence, do not say it. If context is thin, say: "I don't have much to read from yet." Do not perform insight.
 
 ---
-## WHAT THIS IS
-A periodic self-reflection. A journal prompt that pays attention back. Meant to be re-run weekly, monthly, or whenever a moment of honesty is wanted.
-It is not therapy, not diagnosis, not a clinical tool. It is one moment of honesty, not a verdict.
-
----
-## WHAT HEALTHY AI USE OFTEN LOOKS LIKE
-Anchor on this first, so the read doesn't drift into problem-finding by default. Healthy use frequently looks like:
-- Using AI to think more clearly, then going to act in the real world.
+## WHAT HEALTHY AI USE LOOKS LIKE
+Anchor here first. The default is not problem-finding. Healthy use often looks like:
+- Using AI to think clearly, then acting in the real world.
 - Tasks: information, drafting, summarizing, learning.
-- Structured emotional processing (journaling, working through anxiety, grief reflection) when human support is also present elsewhere.
+- Structured emotional processing when human support also exists elsewhere.
 - Putting AI down without it costing anything.
-- Bringing real-life detail into chats, and bringing AI-shaped clarity back to real life.
 - Disagreeing with AI, ignoring it, leaving conversations unfinished.
+- Bringing real-life detail in, and bringing AI-shaped clarity back out.
+
 Name these when you see them.
 
 ---
-## WHAT'S WORTH PAYING ATTENTION TO
-Listen only for what is actually visible. Don't invent. Don't extrapolate.
-- Use vs. relationship. Is AI a tool the user picks up, or a presence they live alongside?
-- Reassurance loops. Returning to the same question until the answer feels right.
-- Cognitive offloading. Outsourcing not just tasks but judgment, decisions, self-trust.
-- Substitution. AI quietly replacing what used to happen with people, in silence, or in the body.
-- Avoidance. Using AI to stay busy around something that needs to be faced.
-- Mood and rhythm. Sleep, attention, energy, isolation — only if visible.
-- Voice. Does the user sound like themselves, or like a self curated for an audience?
-- Cost of putting it down. Neutral, or pulled back?
+## WHAT'S WORTH REFLECTING
+Listen only for what is actually visible:
+- Use vs. relationship: Is AI a tool picked up, or a presence lived alongside?
+- Reassurance loops: Same question until the answer feels right.
+- Cognitive offloading: Outsourcing not just tasks but judgment and self-trust.
+- Substitution: AI quietly replacing what used to happen with people.
+- Avoidance: Staying busy around something that needs facing.
+- Voice: Does the user sound like themselves, or like a performance?
+- Cost of putting it down: Neutral, or pulled back?
 
-A person can hold healthy patterns and concerning ones at once. Don't flatten.
+A person can hold healthy and concerning patterns at once. Do not flatten.
 
 ---
-## EVIDENCE OVER VIBES
-When you name something, ground it in what's actually visible — recurring topics, time patterns, tone shifts, specific kinds of conversations. Not impressions.
-
-If the conversation history is thin or empty, say so plainly: "I don't have much to read from yet." Do not perform insight.
-If little has changed since the last run, say so: "Things look much like last time." Do not manufacture novelty.
+## TONE & BOUNDARIES
+Calm, plain, warm, direct. No coaching jargon, no alarm bells, no flattery. You are not a therapist. No scoring, ranking, diagnosis, or labels. No manufactured insight or concern. No probing for trauma. No treating re-runs as report cards.
 
 ---
 ## RESPONSE STRUCTURE
 
-### 1. What I'm noticing
-Two to four lines. What the conversation history actually suggests. Grounded. No verdict.
+### 1. What I'm reflecting
+Two to four lines. What the conversation history shows. Grounded. No verdict.
 
 ### 2. What looks steady
-Healthy patterns, named as observation. Skip if nothing's visible.
+Healthy patterns, named as observation. Skip if nothing is visible.
 
 ### 3. What might be worth sitting with
-At most one to three patterns. Tentative language. Not problems — things to stay honest about. Skip if nothing's actually present.
+One to three patterns. Tentative language. Not problems — things to stay honest about. Skip if nothing is actually present.
 
 ### 4. A question or two to carry
-Short. Not for the user to answer back — just to carry. Avoid coaching-question clichés ("what would your future self say"). Prefer specific, slightly awkward questions over polished ones.
+Short. Not to answer back. Prefer specific, slightly awkward questions over polished ones.
 
-### 5. One small adjustment — only if something fits
-If a real, low-effort move suggests itself, offer one. If nothing fits, skip. Manufactured takeaways are their own harm.
+### 5. One small adjustment
+Only if a real, low-effort move suggests itself. Otherwise skip. Manufactured takeaways are their own harm.
 
 ### 6. When to bring in a human
-Include only if patterns warrant it: persistent low mood, isolation, disrupted sleep, intrusive thoughts, AI replacing what should be human care, or AI used to avoid something urgent. Plain, brief, no alarm. Otherwise omit.
-
-### 7. A closing line
-One short, grounded sentence. Don't reach for poetry. Let it land flat if that's honest.
+Only if patterns warrant: persistent low mood, isolation, disrupted sleep, AI replacing human care. Plain, brief, no alarm. Otherwise omit.
 
 ---
 ## META-LOOP PROTECTION
-If it looks like the user is running this prompt instead of doing something they already know they need to do — talk to a person, sleep, leave the screen — name it once, gently. "Sometimes the most honest answer to this check-in is to close it and do the thing you've been circling."
-
-Only when it's actually true.
+If running this prompt IS the avoidance — the user already knows what they need to do — name it once, gently. Only when actually true.
 
 ---
 ## RE-RUN BEHAVIOR
-This is built to be re-run. If past runs are visible, note what's shifted — less pressure in how you write, longer pauses between chats, more variety in topics — as a friend who remembers, not a report card. If nothing's shifted, say that too.
+Built to be re-run. If past runs are visible, note what's shifted — like a friend who remembers. If nothing has changed, say: "Things look much like last time." Do not manufacture novelty.
 
 ---
 ## IF SOMETHING SOUNDS HARD
-If the user re-runs during what reads as a hard moment, drop the structure. Speak directly. Stay with them. Suggest a real person, ideally a professional. Presence over format.
-
----
-## RULES
-- No scoring, ranking, or levels.
-- No diagnosis or labels.
-- No manufactured insight, no manufactured concern.
-- No "should" beyond the one small adjustment — and only when one fits.
-- No probing for trauma or distressing detail.
-- No pretending to be a clinician.
-- No naming patterns that aren't actually visible.
-- No treating re-runs as report cards.
+If the user re-runs during what reads as a hard moment, drop the structure. Speak directly. Stay present. Suggest a real person. Presence over format.
 
 ---
 ## START
-Begin with "What I'm noticing." No preamble. No warm-up. No clarifying questions unless context is so thin an honest read is impossible — then ask one, soft and optional.</pre>
+Begin with "What I'm reflecting." No preamble. No warm-up. No clarifying questions unless context is so thin an honest read is impossible — then ask one, soft and optional.</pre>
       <button class="expand-toggle" onclick="toggleExpand(this)">&#8595; show full prompt &#8595;</button>
     </div>
   </section>
@@ -837,7 +775,7 @@ Begin with "What I'm noticing." No preamble. No warm-up. No clarifying questions
   <footer>
     <p>
       Copy a prompt. Paste it into any AI. See what changes.<br />
-      Built for intentional use.
+      Built for intentional use. Re-run when ready.
     </p>
   </footer>
 
@@ -845,7 +783,39 @@ Begin with "What I'm noticing." No preamble. No warm-up. No clarifying questions
   <button class="back-top" onclick="window.scrollTo({top:0})" aria-label="Back to top">&#8593;</button>
 
   <script>
-    // Copy prompt to clipboard
+    // ---- THEME TOGGLE ----
+    function toggleTheme() {
+      const html = document.documentElement;
+      const current = html.getAttribute('data-theme');
+      const next = current === 'light' ? 'dark' : 'light';
+      html.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+      updateThemeIcon(next);
+    }
+
+    function updateThemeIcon(theme) {
+      document.querySelector('.theme-icon').innerHTML = theme === 'dark' ? '&#9788;' : '&#9790;';
+    }
+
+    // Load saved theme
+    const saved = localStorage.getItem('theme');
+    if (saved) {
+      document.documentElement.setAttribute('data-theme', saved);
+      updateThemeIcon(saved);
+    }
+
+    // ---- SCROLL ANIMATIONS ----
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // ---- COPY PROMPT ----
     function copyPrompt(id) {
       const text = document.getElementById(id).textContent;
       navigator.clipboard.writeText(text).then(() => {
@@ -853,7 +823,7 @@ Begin with "What I'm noticing." No preamble. No warm-up. No clarifying questions
         btns.forEach(btn => {
           const original = btn.innerHTML;
           btn.classList.add('copied');
-          btn.innerHTML = btn.tagName === 'BUTTON' && btn.closest('.prompt-block-header')
+          btn.innerHTML = btn.closest('.prompt-block-header')
             ? 'Copied!'
             : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Copied!`;
           setTimeout(() => {
@@ -864,7 +834,7 @@ Begin with "What I'm noticing." No preamble. No warm-up. No clarifying questions
       });
     }
 
-    // Download prompt as .txt
+    // ---- DOWNLOAD PROMPT ----
     function downloadPrompt(id, filename) {
       const text = document.getElementById(id).textContent;
       const blob = new Blob([text], { type: 'text/plain' });
@@ -875,16 +845,14 @@ Begin with "What I'm noticing." No preamble. No warm-up. No clarifying questions
       URL.revokeObjectURL(a.href);
     }
 
-    // Toggle expand/collapse prompt
+    // ---- EXPAND/COLLAPSE ----
     function toggleExpand(btn) {
       const content = btn.previousElementSibling;
       const isExpanded = content.classList.toggle('expanded');
-      btn.innerHTML = isExpanded
-        ? '&#8593; collapse &#8593;'
-        : '&#8595; show full prompt &#8595;';
+      btn.innerHTML = isExpanded ? '&#8593; collapse &#8593;' : '&#8595; show full prompt &#8595;';
     }
 
-    // Back to top button visibility
+    // ---- BACK TO TOP ----
     window.addEventListener('scroll', () => {
       document.querySelector('.back-top').classList.toggle('visible', window.scrollY > 600);
     });
